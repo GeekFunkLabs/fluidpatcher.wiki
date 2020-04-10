@@ -1,4 +1,4 @@
-# Welcome to the fluidpatcher wiki!
+# Welcome to the FluidPatcher wiki!
 
 ## About
 
