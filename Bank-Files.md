@@ -1,59 +1,20 @@
-Bank files store sets of patches. Patches contain a large variety of settings that are sent to Fluidsynth when the patch is selected. This includes soundfont, bank, and program settings for each MIDI channel, control change (CC) messages, MIDI Sysex messages or files, FluidSynth settings, and FluidSynth midi router commands. Bank files are stored in an extended YAML format, with special stylings for router specifications and CC messages.
+Bank files store sets of patches. Patches contain a large variety of settings that are sent to Fluidsynth when the patch is selected. This includes soundfont, bank, and program settings for each MIDI channel, control change (CC) messages, MIDI Sysex messages or files, FluidSynth settings, and FluidSynth midi router commands. Bank files are stored in an extended YAML format, with some special stylings added for readability.
 
-Format:
+## Structure:
+- `patches:`
+  - Patch Name
+    - instrument settings for any number of MIDI channels, given as `<channel #>: <soundfont file>:<bank>:<preset>`
+    - `cc: ` followed by a list of control change messages specified as `<MIDI channel>\<CC number>=<value>`
+    - `sysex: ` followed by a list of sysex messages. Each sysex message is itself a list where the first element is the port name, followed either by a list of bytes to send, or the name of a sysex dump file
+    - `router_rules:` - a list of router rules that are set when the patch is selected, after the bank router rules
+  - 2nd Patch Name
+  - ...
+- `router_rules:` - list of router rules to apply to all patches, before individual patch rules are set
+- `fluidsettings:` - a list of FluidSynth settings that are passed when the bank is loaded, specified as `[name]: <value>` pairs
 
-```
-patches:
-  [patch name]:
-    [MIDI channel]
-
-fluidsettings:
-  [name1]: [value1]
-  [name2]: [value2]
-  ...
-
-router_rules: # these router rules apply to all patches
-
-- {type: note, chan: 1-16*1+0, par1: 0-127*1+0, par2: 0-127*1+0} # 1-1 routing for notes
-- {type: cc} # a router rule with no parameters defaults to 1-1 routing
-- {type: cc, chan: 1-1>2-16, par1: 7-7*1+0} # CC 7 is volume - route it to all used channels so it's global
-- {type: pbend}
-- {type: kpress}
-- {type: cpress}
-
-comment2: full list at http://www.fluidsynth.org/api/fluidsettings.xml
-fluidsettings:
-  synth.reverb.level: 0.9
-  synth.reverb.room-size: 0.8
-  synth.reverb.width: 0.5
-  synth.gain: 0.6
-
-patches:
-  Simple EP:
-    1: FM Piano.sf2:000:000 # <MIDI Channel>: <soundfont>:<bank>:<program>
-  Multi Channel:
-    1: VintageDreams.sf2:000:058
-    2: VintageDreams.sf2:000:013
-    10: VintageDreams.sf2:128:002
-  Split Keys: # split keyboard with routing
-    cc: [3/91=127, 3/93=127] # turn up reverb, chorus on channel 3
-    3: FM Piano.sf2:000:000
-    4: VintageDreams.sf2:000:028
-    router_rules:
-    - {type: note, chan: 1-1>3-3, par1: C5-G9*1+0} # note names can be used
-    - {type: note, chan: 1-1>4-4, par1: C0-B4*1-12}
-  Weird Keys:
-    5: VintageDreams.sf2:000:014
-    router_rules:
-    - {type: note, chan: 1-16>5-5, par1: Eb5-G9*1+0}
-    - {type: note, chan: 1-16>5-5, par1: D#5-G9*1+5} # 5ths
-    - {type: note, chan: 1-16>5-5, par1: C0-D5*-1+A7} # reverse??
-    - {type: pbend, chan: 1-16>5-5}
-  Saw Lead:
-    1: ModWaves.sf2:000:000
-    router_rules:
-    - clear # clears all previous router rules
-    - {type: note, par1: 0-127*1+0, par2: 0-127*0+127} # no velocity like retro synth
-    - {type: cc, par1: 1-1*0+74, par2: 0-127*-1+127} # CC 1 (modulation) to filter cutoff frequency
-    - {type: cc}
-    - {type: pbend}
+## Router Rules
+      - `clear` - clears all previous router rules
+      - `default` - sets default 1-1 routing for all channels and rule types
+      - a list of `[key]: [value]` pairs, which can be one of the following:
+        - `type` - where the value is *note*, *cc*, *prog*, *pbend*, *kpress*, or *cpress*
+        - `chan` - where the value is either 
