@@ -14,4 +14,4 @@ fluidsettings:
   ...
 ```
 
-All values are optional. The Patcher will use the default values shown above if the settings aren't given or a config file isn't provided. A full list of fluidsynth settings is at [fluidsynth.org/api/fluidsettings.xml](http://www.fluidsynth.org/api/fluidsettings.xml).
+All values are optional. The Patcher will use the default values shown above if the settings aren't given or a config file isn't provided. A full list of fluidsynth settings is at [fluidsynth.org/api/fluidsettings.xml](http://www.fluidsynth.org/api/fluidsettings.xml). It's most useful to set startup settings here, such as `audio.driver` and `midi.driver`, for when FluidSynth's defaults don't work, or `audio.periods` and `audio.period-size` for dealing with latency/sound quality issues.
