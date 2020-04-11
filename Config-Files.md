@@ -14,4 +14,4 @@ fluidsettings:
   ...
 ```
 
-All values are optional. The Patcher will use the default values shown above if the settings aren't given or a config file isn't provided. A full list of fluidsynth settings is at [fluidsynth.org/api/fluidsettings.xml](http://www.fluidsynth.org/api/fluidsettings.xml).
+All values are optional. The Patcher will use the default values shown above if the settings aren't given or a config file isn't provided. A full list of fluidsynth settings is at [fluidsynth.org/api/fluidsettings.xml](http://www.fluidsynth.org/api/fluidsettings.xml). This can be useful for setting audio or MIDI drivers in the case that FluidSynth's defaults don't work, and can also be used to set your own defaults for Synth settings such as reverb, chorus, and gain.
