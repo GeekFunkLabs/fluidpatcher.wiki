@@ -1,6 +1,8 @@
 Bank files store sets of patches. Patches contain a large variety of settings that are sent to Fluidsynth when the patch is selected. This includes soundfont, bank, and program settings for each MIDI channel, control change (CC) messages, MIDI Sysex messages or files, FluidSynth settings, and FluidSynth midi router commands. Bank files are stored in an extended YAML format, with some special stylings added for readability.
 
-## Structure:
+## Structure
+The structure of bank files is described below. The [example bank file](banks/bank0.yaml) is also provided with instructive comments.
+
 - `patches:`
   - Patch Name
     - instrument settings for any number of MIDI channels[*](#midi-channel-numbers), given as `<channel #>: <soundfont file>:<bank>:<preset>`
