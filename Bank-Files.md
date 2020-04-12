@@ -6,7 +6,7 @@ The structure of bank files is described below. The [example bank file](../blob/
 - `patches:`
   - Patch Name
     - instrument settings for any number of MIDI channels[*](#midi-channel-numbers), given as `<channel #>: <soundfont file>:<bank>:<preset>`
-    - `cc: ` followed by a list of control change messages to send when the patch is selected, specified as `<MIDI channel>\<CC number>=<value>`
+    - `cc: ` followed by a list of control change messages to send when the patch is selected, specified as `<MIDI channel>/<CC number>=<value>`
     - `sysex: ` followed by a list of [sysex messages](#sysex-messages).
     - `router_rules:` - a list of router rules that are set when the patch is selected, after the bank router rules
   - 2nd Patch Name
