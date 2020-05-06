@@ -71,7 +71,7 @@ The onboard audio of the Raspberry Pi should work out of the box, but it will pr
 ```
   alsa.audio.device: hw:XX
 ```
-after `fluidsettings:` in _patcherconf.py_, where `XX` is the number of your sound card given by `aplay -l`.
+after `fluidsettings:` in _patcherconf.py_, where `XX` is the number of your sound card given by entering the command `aplay -l`.
 
 The best-sounding solution is to use a DAC (digital-analog converter) that connects directly to the Pi's I2S interface. Many examples can be found by searching online for "Raspberry Pi DAC". Once the DAC is connected to your Pi, it can be enabled by editing _/boot/config.txt_ and commenting out the first line and adding the second below.
 ```
