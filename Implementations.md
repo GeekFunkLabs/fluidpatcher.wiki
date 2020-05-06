@@ -27,3 +27,9 @@ When you load a bank file, its contents will appear in the editor window. Change
 ## SquishBox
 
 The _squishbox.py_ script is written to run on a Raspberry Pi in an enclosure with two buttons and a 16x2 character LCD, creating an open source MIDI sound module. The _stompboxpi.py_ script provides functions to control the buttons and LCD. The buttons allow selecting of different patches and various functions such as loading/saving banks and patches, browsing soundfonts, etc.
+
+A Raspberry Pi sound module was the motivation for writing FluidPatcher. The [SquishBox](http://geekfunklabs.com/hardware/squishbox/)is produced by [Geek Funk Labs](http://geekfunklabs.com/), where you can obtain an SD card image providing all the software for the Squishbox. To set up FluidPatcher manually on a Raspberry Pi, read on.
+
+### Setup
+
+
