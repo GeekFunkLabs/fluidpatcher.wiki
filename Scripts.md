@@ -44,7 +44,7 @@ Install fluidsynth, the python package installer, MIDI backend, and required pyt
 sudo apt-get install python3-pip python3-rtmidi fluidsynth git
 sudo pip3 install oyaml mido python-rtmidi RPi.GPIO RPLCD
 ```
-You can add `wxpython` on the second line above to use wxFluidPatcher, but it won't work if you've installed a non-desktop (i.e. "lite") version of Raspbian. Obtain the fluidpatcher code and move it to your home directory by entering
+Obtain the fluidpatcher code and move it to your home directory by entering
 ```
 git clone https://github.com/albedozero/fluidpatcher.git
 cp -r fluidpatcher/* /home/pi
