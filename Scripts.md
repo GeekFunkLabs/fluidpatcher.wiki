@@ -57,14 +57,19 @@ git clone https://github.com/FluidSynth/fluidsynth.git
 ```
 This creates a _fluidsynth/_ directory in your current location with the code repository. In order to obtain the necessary compiling tools, edit the _/etc/apt/sources.list_ file and uncomment the line beginning with `deb-src`. Then, at the command prompt, type
 ```
+sudo apt-get update
 sudo apt-get build-dep fluidsynth --no-install-recommends
 ```
 Create a _build/_ directory in _fluidsynth/_ and enter it. Then, use CMake to automatically create an appropriate makefile for your system by typing
 ```
 cmake ..
 ```
-Finally, compile FluidSynth with `make` and install it to the proper location with `make install`.
-
+Finally, compile FluidSynth, install it to the proper location, and configure the fluidsynth shared object libraries with the following commands:
+```
+make
+sudo make install
+sudo ldconfig
+```
 #### Audio Setup
 
 The onboard audio of the Raspberry Pi should work out of the box, but it will probably be unsatisfying as it's only 10kHz. You may need to make sure audio is being output to the headphone jack and not HDMI using the Raspberry Pi Configuration Tool, which you can access by typing `sudo raspi-config` at the command line. There are many inexpensive USB sound cards available, and most will advertise if they work with the Raspberry Pi. The `alsamixer` program is useful for making sure your sound card is selected and the volume is not too low/muted. You can force FluidSynth to use the soundcard you want by adding the line
