@@ -28,8 +28,87 @@ When you load a bank file, its contents will appear in the editor window. Change
 
 The _squishbox.py_ script is written to run on a Raspberry Pi in an enclosure with two buttons and a 16x2 character LCD, creating an open source MIDI sound module. The _stompboxpi.py_ script provides functions to control the buttons and LCD. The buttons allow selecting of different patches and various functions such as loading/saving banks and patches, browsing soundfonts, etc.
 
-A Raspberry Pi sound module was the motivation for writing FluidPatcher. The [SquishBox](http://geekfunklabs.com/hardware/squishbox/)is produced by [Geek Funk Labs](http://geekfunklabs.com/), where you can obtain an SD card image providing all the software for the Squishbox. To set up FluidPatcher manually on a Raspberry Pi, read on.
+A Raspberry Pi sound module was the motivation for writing FluidPatcher. The [SquishBox](http://geekfunklabs.com/hardware/squishbox/) is produced by [Geek Funk Labs](http://geekfunklabs.com/), where you can obtain an SD card image providing all the software for the Squishbox. To set up FluidPatcher manually on a Raspberry Pi, read on.
 
 ### Setup
 
+If you're starting with a fresh image of Raspbian (which might be reasonable if the Pi is going to be inside a stompbox and used only for this purpose), it's recommended to use one of the "lite" versions from the [Raspberry Pi Foundation](https://www.raspberrypi.org/downloads/raspbian/). This images comes with minimal unnecessary software, giving you fast start times and plenty of disk space for extra soundfonts.
 
+To begin, install necessary software on the Raspberry Pi. Give your system the latest updates by entering the following at a command prompt:
+```
+sudo apt-get update
+sudo apt-get upgrade
+```
+Install fluidsynth, the python package installer, MIDI backend, and required python modules:
+```
+sudo apt-get install python3-pip python3-rtmidi fluidsynth git
+sudo pip3 install oyaml wxpython mido python-rtmidi RPi.GPIO RPLCD
+```
+Obtain the fluidpatcher code and move it to your home directory by entering
+```
+git clone https://github.com/albedozero/fluidpatcher.git
+cp -r fluidpatcher/* /home/pi
+```
+#### Compile Fluidynth (optional)
+
+The version of FluidSynth available in the default repository (i.e. via `apt-get`) is only 1.6. This will work fine, but the latest version is well past 2.0 and includes bug fixes and nice features like portamento and automatically linking to your MIDI devices if you connect or swap them after starting the program. Fortunately, compiling it yourself on Raspberry Pi is fairly simple. Obtain the source code by entering
+```
+git clone https://github.com/FluidSynth/fluidsynth.git
+```
+This creates a _fluidsynth/_ directory in your current location with the code repository. In order to obtain the necessary compiling tools, edit the _/etc/apt/sources.list_ file and uncomment the line beginning with `deb-src`. Then, at the command prompt, type
+```
+sudo apt-get build-dep fluidsynth --no-install-recommends
+```
+Create a _build/_ directory in _fluidsynth/_ and enter it. Then, use CMake to automatically create an appropriate makefile for your system by typing
+```
+cmake ..
+```
+Finally, compile FluidSynth with `make` and install it to the proper location with `make install`.
+
+#### Audio Setup
+
+The onboard audio of the Raspberry Pi should work out of the box, but it will probably be unsatisfying as it's only 10kHz. You may need to make sure audio is being output to the headphone jack and not HDMI using the Raspberry Pi Configuration Tool, which you can access by typing `sudo raspi-config` at the command line. There are many inexpensive USB sound cards available, and most will advertise if they work with the Raspberry Pi. The `alsamixer` program is useful for making sure your sound card is selected and the volume is not too low/muted. You can force FluidSynth to use the soundcard you want by adding the line
+```
+  alsa.audio.device: hw:XX
+```
+after `fluidsettings:` in _patcherconf.py_, where `XX` is the number of your sound card given by `aplay -l`.
+
+The best-sounding solution is to use a DAC (digital-analog converter) that connects directly to the Pi's I2S interface. Many examples can be found by searching online for "Raspberry Pi DAC". Once the DAC is connected to your Pi, it can be enabled by editing _/boot/config.txt_ and commenting out the first line and adding the second below.
+```
+#dtparam=audio=on
+dtoverlay=hifiberry-dac 
+```
+#### Real-Time Audio (optional)
+
+The following tweaks may improve the responsiveness of FluidSynth on the Raspberry Pi, though to what degree hasn't been tested.
+```
+sudo usermod -a -G audio pi
+```
+Edit/create the file _/etc/security/limits.d/audio.conf_ and add:
+```
+@audio - rtprio 80
+@audio - memlock unlimited
+```
+
+#### Run squishbox.py on startup
+The preferred way to have _squishbox.py_ run at startup is to install it as a systemd service. Create the file _/etc/systemd/system/squishbox.service_ with the following contents:
+```
+[Unit]
+Description=SquishBox
+After=local-fs.target
+
+[Service]
+Type=simple
+ExecStart=/home/pi/squishbox.py
+User=root
+WorkingDirectory=/home/pi
+Restart=on-failure
+
+[Install]
+WantedBy=multi-user.target
+```
+Then, at the command prompt, enter
+```
+sudo systemctl enable squishbox.service
+```
+Now _squishbox.py_ will be started when you next reboot.
