@@ -2,7 +2,7 @@ These programs allow you to open a bank file in an editor window, switch between
 
 ### Setup
 
-In the _patcherconf.yaml_ file, make sure to uncomment the section relevant to your platform (Linux, Windows, OS X). The locations of bank files and soundfonts are also stored in this file. FluidSynth must be [installed](https://github.com/FluidSynth/fluidsynth/wiki/Download) on your system, and its files must be in your system's path environment variable (i.e. _%PATH%_ on Windows) or in the same directory as FluidPatcher's scripts. [Python 3](https://www.python.org/) should also be installed. The simplest way to install the required python modules is to use `pip`, which is installed by default with most Python distributions. On Linux, pip can be installed by entering
+In the _patcherconf.yaml_ [config file](Config-Files), make sure to uncomment the section relevant to your platform (Linux, Windows, OS X). The locations of bank files and soundfonts are also stored in this file. FluidSynth must be [installed](https://github.com/FluidSynth/fluidsynth/wiki/Download) on your system, and its files must be in your system's path environment variable (i.e. _%PATH%_ on Windows) or in the same directory as FluidPatcher's scripts. [Python 3](https://www.python.org/) should also be installed. The simplest way to install the required python modules is to use `pip`, which is installed by default with most Python distributions. On Linux, pip can be installed by entering
 ```
 sudo apt-get install python-pip
 ```
