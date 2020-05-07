@@ -12,3 +12,17 @@ Several implementations are included in this repository:
 * _wxfluidpatcher.py_ and _bankedit.py_ are GUI and text-based (respectively) editors that can be used to play and live-edit patches
 
 FluidPatcher is designed by [Geek Funk Labs](https://geekfunklabs.com).
+
+## Contents
+
+- [Bank Files](Bank-Files)
+- [Config Files](Config-Files)
+- [Scripts](Scripts)
+  - [BankEdit](Scripts#bankedit-and-wxfluidpatcher)
+  - [wxFluidPatcher](Scripts#bankedit-and-wxfluidpatcher)
+  - [SquishBox](Scripts#squishbox)
+    - [Setup](Scripts#setup-1)
+      - [Building FluidSynth](Scripts#compile-fluidynth-optional)
+      - [Audio Setup](Scripts#audio-setup)
+      - [Running on Startup](Scripts#run-squishboxpy-on-startup)
+- API
