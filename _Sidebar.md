@@ -1,6 +1,6 @@
-- [Bank Files](Bank-Files)
-- [Config Files](Config-Files)
-- [Scripts](Scripts)
+### [Bank Files](Bank-Files)
+### [Config Files](Config-Files)
+### [Scripts](Scripts)
   - [BankEdit](Scripts#bankedit-and-wxfluidpatcher)
   - [wxFluidPatcher](Scripts#bankedit-and-wxfluidpatcher)
   - [SquishBox](Scripts#squishbox)
@@ -8,4 +8,4 @@
       - [Building FluidSynth](Scripts#compile-fluidynth-optional)
       - [Audio Setup](Scripts#audio-setup)
       - [Running on Startup](Scripts#run-squishboxpy-on-startup)
-- API
+### API
