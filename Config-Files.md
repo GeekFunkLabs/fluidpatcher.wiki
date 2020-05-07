@@ -4,7 +4,7 @@ Config files are in standard [YAML](https://yaml.org/) format. Very briefly, YAM
 
 Config files have the following structure:
 
-```
+```yaml
 soundfontdir: [root path where soundfonts are stored {sf2}]
 bankdir: [root path where bank files are stored {banks}]
 currentbank: [last bank loaded {''}]
