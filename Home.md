@@ -25,4 +25,7 @@ FluidPatcher is designed by [Geek Funk Labs](https://geekfunklabs.com).
       - [Building FluidSynth](Scripts#compile-fluidynth-optional)
       - [Audio Setup](Scripts#audio-setup)
       - [Running on Startup](Scripts#run-squishboxpy-on-startup)
-- API
+- [API](Patcher-API)
+  - [Example](Patcher-API#example)
+  - [class Patcher](Patcher-API#class-patcher)
+  - [Public Methods](Patcher-API#public-methods)
