@@ -21,7 +21,7 @@ First, a Patcher instance is created with a [config file](Config-Files) as its a
 
 **read_yaml**(_stream_)
 
-Converts a YAML document, including the additional formatting specifications defined by the _YAMLObject_-derived classes below, to a Python object. Wraps `oyaml.safe_load` so that dangerous embedded code will have no effect. Common public use is to verify formatting of a YAML document is correct.
+Converts a YAML document, including the additional formatting specifications defined by the _YAMLObject_-derived classes included in _patcher.py_, to a Python object. Wraps `oyaml.safe_load` so that dangerous embedded code will have no effect. Common public use is to verify formatting of a YAML document is correct.
 - Parameters:
   - _stream_: a string or file object
 - Returns: a Python object (dict)
@@ -41,6 +41,17 @@ Convert a Python object to a YAML document. Wraps `oyaml.safe_dump`.
 A generic Python object that provides a portable public interface to all of FluidPatcher's functionality
 - Parameters:
   - _cfgfile_: YAML-formatted file with settings for FluidPatcher/FluidSynth
+
+### Public Attributes
+
+- _sfdir_: the pathname to the directory where soundfonts are stored
+- _bankdir_: the pathname to the directory where banks are stored
+- _cfg_: a Python object containing the data from the configuration file used in creating the Patcher object
+  - _cfg['currentbank']_: the filename of the last bank loaded
+- _bank_: the Python object containing all the data of the currently-loaded bank
+  - _bank['patches']_: a dictionary of all the patches, with the patch names as keys
+- _sfpresets_: a list of tuples of _name, bank, program_ values for all the presets in the loaded soundfont (see **load_soundfont**)
+
 
 ### Public Methods
 
@@ -167,4 +178,18 @@ Get some or all of the current parameters of FluidSynth's chorus unit, see **get
   - _speed_: if **True**, return the value of this parameter
   - _depth_: if **True**, return the value of this parameter
 - Returns: a tuple containing the value(s) of any requested parameter(s)
+
+**set_gain**(_self, gain_)
+
+Set FluidSynth's output gain
+- Parameters:
+  - _gain_: range [0.0 to 5.0], though values higher than 1.0 usually cause distortion
+- Returns: nothing
+
+**get_gain**(_self_)
+
+Get FluidSynth's current output gain value
+- Parameters:
+  - none
+- Returns: the gain as a floating-point value
 
