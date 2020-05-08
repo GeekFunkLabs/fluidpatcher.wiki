@@ -4,4 +4,7 @@
 - [BankEdit](Scripts#bankedit-and-wxfluidpatcher)
 - [wxFluidPatcher](Scripts#bankedit-and-wxfluidpatcher)
 - [SquishBox](Scripts#squishbox)
-### API
+### [API](Patcher-API)
+- [Example](Patcher-API#example)
+- [class Patcher](Patcher-API#class-patcher)
+- [Public Methods](Patcher-API#public-methods)
