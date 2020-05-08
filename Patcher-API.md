@@ -98,6 +98,13 @@ Get the name of a patch in the loaded bank by its index
   - _patch_index_: index of the patch
 - Returns: the patch name
 
+**patch_index**(_self, patch_name_)
+
+Get the index of a patch in the loaded bank
+- Parameters:
+  - _patch_name_: name of the patch
+- Returns: the patch index
+
 **patches_count**(_self_)
 
 Get the total number of patches in the loaded bank
