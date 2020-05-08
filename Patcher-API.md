@@ -46,10 +46,7 @@ A generic Python object that provides a portable public interface to all of Flui
 
 - _sfdir_: the pathname to the directory where soundfonts are stored
 - _bankdir_: the pathname to the directory where banks are stored
-- _cfg_: a Python object containing the data from the configuration file used in creating the Patcher object
-  - _cfg['currentbank']_: the filename of the last bank loaded
-- _bank_: the Python object containing all the data of the currently-loaded bank
-  - _bank['patches']_: a dictionary of all the patches, with the patch names as keys
+- _cfg['currentbank']_: the filename of the last bank loaded
 - _sfpresets_: a list of tuples of _name, bank, program_ values for all the presets in the loaded soundfont (see **load_soundfont**)
 
 
