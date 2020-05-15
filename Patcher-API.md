@@ -61,7 +61,7 @@ If a config file was used to create the Patcher, write updated values/settings t
 
 **load_bank**(_self, bank=""_)
 
-Load a bank file, unload any unneeded soundfonts and load required ones, and apply any FluidSynth settings specified in the bank
+Load a bank file and apply any FluidSynth settings specified in the bank
 - Parameters:
   - _bank_: bank file to load; if not provided, 'currentbank' from config file will be used
 - Returns: nothing
@@ -73,20 +73,6 @@ Save the current bank to a file
   - _bankfile_: bank file to save; if not provided, 'currentbank' from config file will be used
   - _raw_: full text of the YAML document to save; useful for preserving exact formatting/comments; text is checked for validity first
 - Returns: nothing
-
-**load_soundfont**(_self, soundfont_)
-
-Load a single soundfont (unloading others first to save memory), scan through all the presets in it and store them as a list of _name, bank, program_ tuples in the object's _sfpreset_ attribute
-- Parameters:
-  - _soundfont_: soundfont file to load
-- Returns: **True** if successful, **False** if loading fails or there are no presets
-
-**select_sfpreset**(_self, presetnum_)
-
-Select a preset from the loaded soundfont to play on MIDI channel 1 in FluidSynth
-- Parameters:
-  - _presetnum_: index of the preset
-- Returns: **False** if a bank is loaded instead of a single soundfont or selecting the preset fails, **True** otherwise
 
 **patch_name**(_self, patch_index_)
 
@@ -111,7 +97,7 @@ Get the total number of patches in the loaded bank
 
 **select_patch**(_self, patch_)
 
-Select a patch from the loaded bank by its name or index. Select soundfonts for specified channels, apply router settings, send CC/SYSEX messages, etc.
+Select a patch from the loaded bank by its name or index. Select soundfonts for specified channels, apply router settings, send CC/SYSEX messages, etc. It is selecting a patch that triggers loading of soundfonts, not loading the bank - if soundfonts required for the patch are missing, the bank is scanned, all required soundfonts are loaded, and unneeded ones are unloaded to save memory. This makes sense as the bank in memory may have been modified from the bank saved to file.
 - Parameters:
   - _patch_: index of the patch as int, or patch name as a string
 - Returns: a list of warnings if any
@@ -137,6 +123,20 @@ Update the current patch with whatever soundfonts are currently selected on each
 - Parameters:
   - _patch_: index or name of the patch to update
 - Returns: nothing
+
+**load_soundfont**(_self, soundfont_)
+
+Load a single soundfont (unloading others first to save memory), scan through all the presets in it and store them as a list of _name, bank, program_ tuples in the object's _sfpreset_ attribute
+- Parameters:
+  - _soundfont_: soundfont file to load
+- Returns: **True** if successful, **False** if loading fails or there are no presets
+
+**select_sfpreset**(_self, presetnum_)
+
+Select a preset from the loaded soundfont to play on MIDI channel 1 in FluidSynth
+- Parameters:
+  - _presetnum_: index of the preset
+- Returns: **False** if a bank is loaded instead of a single soundfont or selecting the preset fails, **True** otherwise
 
 **set_reverb**(_self, roomsize=None, damp=None, width=None, level=None_)
 
