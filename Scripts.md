@@ -72,14 +72,14 @@ sudo ldconfig
 ```
 #### Audio Setup
 
-The onboard audio of the Raspberry Pi should work out of the box, but may be unsatisfying as it's only 10kHz. You may need to make sure audio is being output to the headphone jack and not HDMI using the Raspberry Pi Configuration Tool, which you can access by typing `sudo raspi-config` at the command line then choosing "Audio" from the "Advanced Options" menu. The `alsamixer` program is useful for making sure the volume is not too low/muted. The `speaker-test` program will verify that your sound is working.
+The onboard audio of the Raspberry Pi should work out of the box. You may need to make sure audio is being output to the headphone jack and not HDMI using the Raspberry Pi Configuration Tool, which you can access by typing `sudo raspi-config` at the command line then choosing "Audio" from the "Advanced Options" menu. The `alsamixer` program is useful for making sure the volume is not too low/muted. The `speaker-test` program will verify that your sound is working.
 
-There are many inexpensive USB sound cards available, and most will advertise if they work with the Raspberry Pi. To use your USB sound card, edit the _/boot/config.txt_ file and comment out the line below to disable the onboard sound, then reboot.
+For improved sound quality, there are many inexpensive USB sound cards available, and most will advertise if they work with the Raspberry Pi. To use your USB sound card, edit the _/boot/config.txt_ file and comment out the line below to disable the onboard sound, then reboot.
 ```
 #dtparam=audio=on
 ```
 
-The best-sounding solution is to use a DAC (digital-analog converter) that connects directly to the Pi's I2S interface. Many examples can be found by searching online for "Raspberry Pi DAC". Once the DAC is connected to your Pi, it can be enabled by editing _/boot/config.txt_ and commenting out the first line and adding the second below.
+The best-sounding solution is to use a DAC (digital-analog converter) that connects directly to the Pi's I2S interface. Many examples can be found by searching online for "Raspberry Pi DAC". Once the DAC is connected to your Pi, most can be enabled by editing _/boot/config.txt_ and commenting out the first line and adding the second below. Follow the manufacturer's directions for specifics.
 ```
 #dtparam=audio=on
 dtoverlay=hifiberry-dac 
