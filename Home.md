@@ -10,6 +10,7 @@ FluidPatcher is a performance-oriented interface for [FluidSynth](http://www.flu
 Several implementations are included in this repository:
 * _squishbox.py_ turns a Raspberry Pi with an LCD and two buttons into a MIDI sound module
 * _wxfluidpatcher.py_ and _bankedit.py_ are GUI and text-based (respectively) editors that can be used to play and live-edit patches
+* _headlesspi.py_ is a stripped-down implementation designed to run on a Raspberry Pi without a keyboard, monitor, or any added hardware
 
 FluidPatcher is designed by [Geek Funk Labs](https://geekfunklabs.com).
 
