@@ -1,4 +1,4 @@
-FluidPatcher's library functions and classes are contained in _patcher.py_. It contains some classes derived from `oyaml.YAMLObject` to make bank files more compact and readable, and uses _fluidwrap.py_ to interface with FluidSynth. Implementations of FluidPatcher can import this script to share the same functionality and bank file format. The "public" interface is accessed by creating an instance of a "Patcher" object.
+FluidPatcher's library functions and classes are contained in *patcher/__init__.py*. Additional `oyaml.YAMLObject`-derived classes are created in *yamlext.py* to make bank files more compact and readable, and *fluidwrap/* is used to interface with FluidSynth. Implementations of FluidPatcher can import this `patcher` to share the same functionality and bank file format. The "public" interface is accessed by creating an instance of a "Patcher" object.
 
 ## Example
 
@@ -21,7 +21,7 @@ First, a Patcher instance is created with a [config file](Config-Files) as its a
 
 **read_yaml**(_stream_)
 
-Converts a YAML document, including the additional formatting specifications defined by the _YAMLObject_-derived classes included in _patcher.py_, to a Python object. Wraps `oyaml.safe_load` so that dangerous embedded code will have no effect. Common public use is to verify formatting of a YAML document is correct.
+Converts a YAML document, including the additional formatting specifications defined by _yamlext.py_, to a Python object. Wraps `oyaml.safe_load` so that dangerous embedded code will have no effect. Common intended use is to verify formatting of a YAML document is correct.
 - Parameters:
   - _stream_: a string or file object
 - Returns: a Python object (dict)
@@ -44,8 +44,9 @@ A generic Python object that provides a portable public interface to all of Flui
 
 ### Public Attributes
 
-- _sfdir_: the pathname to the directory where soundfonts are stored
-- _bankdir_: the pathname to the directory where banks are stored
+- _sfdir_: directory where soundfonts are stored
+- _bankdir_: directory where banks are stored
+- _plugindir_ : path to effects plugins
 - _cfg['currentbank']_: the filename of the last bank loaded
 - _sfpresets_: a list of tuples of _name, bank, program_ values for all the presets in the loaded soundfont (see **load_soundfont**)
 
@@ -78,8 +79,8 @@ Save the current bank to a file
 
 Get the name of a patch in the loaded bank by its index
 - Parameters:
-  - _patch_index_: index of the patch
-- Returns: the patch name
+  - _patch_index_: index of the patch, optional
+- Returns: the patch name, or a list of all patch names if index is not provided
 
 **patch_index**(_self, patch_name_)
 
@@ -183,17 +184,36 @@ Get some or all of the current parameters of FluidSynth's chorus unit, see **get
   - _depth_: if **True**, return the value of this parameter
 - Returns: a tuple containing the value(s) of any requested parameter(s)
 
-**set_gain**(_self, gain_)
+**fluid_get**(_self, opt_)
 
-Set FluidSynth's output gain
+Get the current value of a fluidsynth [setting](http://www.fluidsynth.org/api/fluidsettings.xml)
 - Parameters:
-  - _gain_: range [0.0 to 5.0], though values higher than 1.0 usually cause distortion
+  - _opt_: setting name
+- Returns: the setting's current value as float, int, or str
+
+**fluid_set**(_self, opt, val_)
+
+Change a fluidsynth setting
+- Parameters:
+  - _opt_: setting name
+  - _val_: new value to set
 - Returns: nothing
 
-**get_gain**(_self_)
+**link_cc**(_self, target, link='', type='effect', xfrm=RouterSpec(0, 127, 1, 0), **kwargs_)
 
-Get FluidSynth's current output gain value
+Create a link between a CC message and a non-Synth parameter such as an effect control or fluidsynth setting
+- Parameters:
+  - _target_: name of the parameter to modify
+  - _link_: <channel>:<cc> to monitor for changes
+  - _type_: the type of parameter being linked
+  - _xfrm_:  how to translate from the 0-127 CC value to the parameter's value, either as a _RouterSpec_ object or a string of the form `"<min>-<max>*<mul>+<add>"`
+  - _**kwargs_: _chan_ and _cc_ can be passed as keyword arguments instead of _link_
+
+**poll_cc**(_self_)
+
+Scan through the list of current CC links, see if any have changed, and modify the corresponding parameter(s)
 - Parameters:
   - none
-- Returns: the gain as a floating-point value
+- Returns: nothing
 
+  
