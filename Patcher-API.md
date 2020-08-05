@@ -211,7 +211,7 @@ Create a link between a CC message and a non-Synth parameter such as an effect c
 
 **poll_cc**(_self_)
 
-Scan through the list of current CC links, see if any have changed, and modify the corresponding parameter(s)
+Scan through the list of current CC links, see if any have changed, and modify the corresponding parameter(s); must be called in the event loop of your implementation for CC links to work
 - Parameters:
   - none
 - Returns: a dictionary of return values with the link target as key, for those that need it (i.e. patch change type)
