@@ -214,6 +214,4 @@ Create a link between a CC message and a non-Synth parameter such as an effect c
 Scan through the list of current CC links, see if any have changed, and modify the corresponding parameter(s)
 - Parameters:
   - none
-- Returns: nothing
-
-  
+- Returns: a dictionary of return values with the link target as key, for those that need it (i.e. patch change type)
