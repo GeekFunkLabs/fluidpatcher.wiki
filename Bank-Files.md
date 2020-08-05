@@ -20,7 +20,7 @@ The structure of bank files is described below. The [example bank file](../blob/
 A router rule is a mapping of `[key]: [value]` pairs that describe how MIDI messages should be routed to FluidSynth. The keys can be any of the following:
 - `type` - The type of message to route. The value can be `note`, `cc`, `prog`, `pbend`, `kpress`, or `cpress`.
 - `par1` or `par2` - Parameter 1 and 2 of the rule. The value takes the form `<min>-<max>*<mul>+<add>`. Message parameters in the range *min* to *max* are multiplied by *mul*, then *add* is added (`-` instead of `+` subtracts). Scientific note names, such as *C#4* or *Eb7* are also understood.
-- `chan` - Which channels[*](#midi-channel-numbers) to route the messages from/to. The value can take the same form as for *par1* and *par2*, but can also have the form `<from_min>-<from_max>><to_min>-<to_max>`, in which case messages from each channel in the range *from_min* to *from_max* will be routed to every channel in the range *to_min* to *to_max*.
+- `chan` - Which channels[*](#midi-channel-numbers) to route the messages from/to. The value can take the same form as for *par1* and *par2*, but can also have the form `<from_min>-<from_max><to_min>-<to_max>`, in which case messages from each channel in the range *from_min* to *from_max* will be routed to every channel in the range *to_min* to *to_max*.
 
 ### Sysex Messages
 
