@@ -1,6 +1,9 @@
 Bank files store sets of patches. Patches contain a large variety of settings that are sent to Fluidsynth when the patch is selected. This includes soundfont, bank, and program settings for each MIDI channel, control change (CC) messages, MIDI Sysex messages or files, FluidSynth settings, and FluidSynth midi router commands. Bank files are stored in an extended [YAML](https://yaml.org/) format, with some special stylings added for readability.
 
+Very briefly, YAML files store data, either as lists or as mappings (sets of key: value pairs). Lists and mappings can be nested within each other, and nesting level is indicated by indenting two spaces per level. List elements are placed on separate lines and preceded by a dash, or can be written in compact form as a comma-separated list enclosed in square brackets. Mappings can have their key: value pairs on separate lines, or in a comma-separated list enclosed in curly braces.
+
 ## Structure
+
 The structure of bank files is described below. The [example bank file](../blob/master/SquishBox/banks/bank0.yaml) in the repository is also instructive and has comments.
 
 - `patches:`
