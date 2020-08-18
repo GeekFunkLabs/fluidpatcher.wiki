@@ -1,7 +1,7 @@
 ### [Home](https://github.com/albedozero/fluidpatcher/wiki)
 ### [Bank Files](Bank-Files)
 ### [Config Files](Config-Files)
-### [Scripts](Programs)
+### [Programs](Programs)
 ### [API](Patcher-API)
 - [Example](Patcher-API#example)
 - [class Patcher](Patcher-API#class-patcher)
