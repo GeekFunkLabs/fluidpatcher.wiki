@@ -1,4 +1,4 @@
-All the code necessary to create implementations of FluidPatcher is contained in the _patcher/_ directory of this repository. FluidPatcher's library functions and classes are contained in *patcher/__ init __.py*. Additional `oyaml.YAMLObject`-derived classes are created in *yamlext.py* to make bank files more compact and readable, and *fluidwrap/* is used to interface with FluidSynth. Implementations of FluidPatcher can import this `patcher` to share the same functionality and bank file format. The "public" interface is accessed by creating an instance of a "Patcher" object.
+All the code necessary to create implementations of FluidPatcher is contained in the _patcher/_ directory of this repository. Import `patcher` in a Python script to share the same functionality and bank file format. The "public" interface is accessed by creating an instance of a "Patcher" object.
 
 ## Example
 
@@ -48,8 +48,7 @@ A generic Python object that provides a portable public interface to all of Flui
 - _bankdir_: directory where banks are stored
 - _plugindir_ : path to effects plugins
 - _cfg['currentbank']_: the filename of the last bank loaded
-- _sfpresets_: a list of tuples of _name, bank, program_ values for all the presets in the loaded soundfont (see **load_soundfont**)
-
+- _sfpresets_: a list of presets in the loaded soundfont. Each element of the list is an _SFPreset_ object with the attributes _name_ (the preset name), _bank_, and _prog_
 
 ### Public Methods
 
@@ -62,7 +61,7 @@ If a config file was used to create the Patcher, write updated values/settings t
 
 **load_bank**(_self, bank=""_)
 
-Load a bank file and apply any FluidSynth settings specified in the bank
+Load a bank file, apply any FluidSynth settings specified in the bank, load all necessary soundfonts and unload any unneeded ones to save memory
 - Parameters:
   - _bank_: bank file to load; if not provided, 'currentbank' from config file will be used
 - Returns: nothing
@@ -98,7 +97,7 @@ Get the total number of patches in the loaded bank
 
 **select_patch**(_self, patch_)
 
-Select a patch from the loaded bank by its name or index. Select soundfonts for specified channels, apply router settings, send CC/SYSEX messages, etc. It is selecting a patch that triggers loading of soundfonts, not loading the bank - if soundfonts required for the patch are missing, the bank is scanned, all required soundfonts are loaded, and unneeded ones are unloaded to save memory. This makes sense as the bank in memory may have been modified from the bank saved to file.
+Select a patch from the loaded bank by its name or index. Select soundfonts for specified channels, apply router settings, send CC/SYSEX messages, activate effects, etc.
 - Parameters:
   - _patch_: index of the patch as int, or patch name as a string
 - Returns: a list of warnings if any
@@ -108,7 +107,7 @@ Select a patch from the loaded bank by its name or index. Select soundfonts for 
 Create a new patch, possibly copying settings from an existing one
 - Parameters:
   - _name_: a name for the new patch
-  - _addlike_: index or name of an existing patch; if specified, copy CC/SYSEX messages and router settings into the new patch
+  - _addlike_: index or name of an existing patch; if specified, copy settings into the new patch
 - Returns: the name of the new patch
 
 **delete_patch**(_self, patch_)
@@ -120,14 +119,14 @@ Delete a new patch and unload its soundfonts if no other patches need them
 
 **update_patch**(_self, patch_)
 
-Update the current patch with whatever soundfonts are currently selected on each channel in FluidSynth, and save any CC values (excluding those that shouldn't be user-modified) if they have been changed from their defaults
+Update the current patch with Fluidsynth's channel settings, and save any CC values (excluding those that shouldn't be user-modified) if they have been changed from their defaults
 - Parameters:
   - _patch_: index or name of the patch to update
 - Returns: nothing
 
 **load_soundfont**(_self, soundfont_)
 
-Load a single soundfont (unloading others first to save memory), scan through all the presets in it and store them as a list of _name, bank, program_ tuples in the object's _sfpreset_ attribute
+Load a single soundfont (unloading others first to save memory), scan through all the presets in it and store them as a list of _SFPreset_s in the object's _sfpreset_ attribute
 - Parameters:
   - _soundfont_: soundfont file to load
 - Returns: **True** if successful, **False** if loading fails or there are no presets
@@ -138,51 +137,6 @@ Select a preset from the loaded soundfont to play on MIDI channel 1 in FluidSynt
 - Parameters:
   - _presetnum_: index of the preset
 - Returns: **False** if a bank is loaded instead of a single soundfont or selecting the preset fails, **True** otherwise
-
-**set_reverb**(_self, roomsize=None, damp=None, width=None, level=None_)
-
-Set the parameters of FluidSynth's reverb unit
-- Parameters:
-  - _roomsize_: room size (i.e the reverb time) in the range [0 to 1.0]
-  - _damping_: reverb damping in the range [0.0 to 1.0]
-    - 0.0, no damping.
-    - between 0.0 and 1.0, higher frequencies have less reverb time than lower frequencies.
-    - when 1.0, all frequencies are damped even if room size is at maximum value.
-  - _width_: width of the stereo effect [0.0 to 100.0]
-    - 0.0, mono
-    - 100.0, maximum separation of left and right signals
-  - _level_: reverb level [0.0 to 1.0]
-- Returns: nothing
-
-**get_reverb**(_self, roomsize=None, damp=None, width=None, level=None_)
-
-Get some or all of the current parameters of FluidSynth's reverb unit, see **get_reverb** for description of parameters.
-- Parameters:
-  - _roomsize_: if **True**, return the value of this parameter
-  - _damping_: if **True**, return the value of this parameter
-  - _width_: if **True**, return the value of this parameter
-  - _level_: if **True**, return the value of this parameter
-- Returns: a tuple containing the value(s) of any requested parameter(s)
-
-**set_chorus**(_self, nr=None, level=None, speed=None, depth=None_)
-
-Set the parameters of FluidSynth's chorus unit
-- Parameters:
-  -_nr_: number of delay lines/voices to use [0 to 99]
-  -_level_: chorus level [0.0 to 10.0]
-  -_speed_: modulation speed of the chorus effect in Hz [0.1 to 21.0]
-  -_depth_: modulation depth in ms [0.3 to 5.0]
-- Returns: nothing
-
-**get_chorus**(_self, nr=None, level=None, speed=None, depth=None_)
-
-Get some or all of the current parameters of FluidSynth's chorus unit, see **get_chorus** for description of parameters.
-- Parameters:
-  - _nr_: if **True**, return the value of this parameter
-  - _level_: if **True**, return the value of this parameter
-  - _speed_: if **True**, return the value of this parameter
-  - _depth_: if **True**, return the value of this parameter
-- Returns: a tuple containing the value(s) of any requested parameter(s)
 
 **fluid_get**(_self, opt_)
 
@@ -215,3 +169,10 @@ Scan through the list of current CC links, see if any have changed, and modify t
 - Parameters:
   - none
 - Returns: a dictionary of return values with the link target as key, for those that need it (i.e. patch change type)
+
+**cclinks_clear**(_self, type=''_)
+
+Clear CC links of the given type, or all links if no type is given
+- Parameters:
+  - _type_: the type of parameter being linked
+- Returns: nothing
