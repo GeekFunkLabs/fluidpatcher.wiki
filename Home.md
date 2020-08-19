@@ -10,22 +10,3 @@ Several implementations are included in this repository:
 * _wxfluidpatcher.py_ wraps a GUI around fluidpatcher using wxpython so that you can easily create, edit, and play patches. It can also connect to _squishbox.py_ or _headlesspi.py_ over a network to edit and manage patches there.
 
 FluidPatcher is designed by [Geek Funk Labs](https://geekfunklabs.com).
-
-## Contents
-
-- [Bank Files](Bank-Files)
-- [Config Files](Config-Files)
-- [Scripts](Scripts)
-  - [BankEdit](Scripts#bankedit-and-wxfluidpatcher)
-  - [wxFluidPatcher](Scripts#bankedit-and-wxfluidpatcher)
-  - [SquishBox](Scripts#squishbox)
-    - [Setup](Scripts#setup-1)
-      - [Building FluidSynth](Scripts#compile-fluidynth-optional)
-      - [Audio Setup](Scripts#audio-setup)
-      - [Running on Startup](Scripts#run-squishboxpy-on-startup)
-- [API](Patcher-API)
-  - [Example](Patcher-API#example)
-  - [Public Functions](Patcher-API#public-functions)
-  - [class Patcher](Patcher-API#class-patcher)
-    - [Public Attributes](Patcher-API#public-attributes)
-    - [Public Methods](Patcher-API#public-methods)
