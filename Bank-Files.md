@@ -25,6 +25,7 @@ patches:
     - {type: pbend}
     effects:
       - lib: /usr/lib/ladspa/delay.so
+        audioports: mono
         controls:
         - {port: Delay, val: 0.3, link: 1/15, xfrm: 0-127*0.02+0}
 
