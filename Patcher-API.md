@@ -1,4 +1,4 @@
-All the code necessary to create implementations of FluidPatcher is contained in the _patcher/_ directory of this repository. FluidPatcher's library functions and classes are contained in *patcher/__init__.py*. Additional `oyaml.YAMLObject`-derived classes are created in *yamlext.py* to make bank files more compact and readable, and *fluidwrap/* is used to interface with FluidSynth. Implementations of FluidPatcher can import this `patcher` to share the same functionality and bank file format. The "public" interface is accessed by creating an instance of a "Patcher" object.
+All the code necessary to create implementations of FluidPatcher is contained in the _patcher/_ directory of this repository. FluidPatcher's library functions and classes are contained in *patcher/__ init __.py*. Additional `oyaml.YAMLObject`-derived classes are created in *yamlext.py* to make bank files more compact and readable, and *fluidwrap/* is used to interface with FluidSynth. Implementations of FluidPatcher can import this `patcher` to share the same functionality and bank file format. The "public" interface is accessed by creating an instance of a "Patcher" object.
 
 ## Example
 
