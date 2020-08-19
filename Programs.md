@@ -4,7 +4,7 @@ _Squishbox.py_ runs on a Raspberry Pi with an added character LCD and a couple o
 
 _Wxfluidpatcher.pyw_ is a desktop (GUI) program that should work on any platform (Windows, Linux, OS X) where Python 3 and FluidSynth can be installed. It's also useful for trying out the software or as a standalone software synth, but it can also connect to a Pi running _squishbox.py_ or _headlesspi.py_ and control it and manage patches and banks, acting as a more versatile/user-friendly patch editor/tester.
 
-## wxfluidpatcher.py
+## wxfluidpatcher.pyw
 
 ### Setup
 Install [Python 3](https://python.org) if you don't already have it. The _pip_ utility is used to install additional needed Python packages. On systems with both Python 2 and 3 installed, you may need to specify `python3` and `pip3` in the commands below. FluidSynth must also be installed - you can follow these directions, or see the FluidSynth wiki on [building from source](https://github.com/FluidSynth/fluidsynth/wiki/BuildingWithCMake) for the latest version.
@@ -176,7 +176,7 @@ Edit _Squishbox/squishboxconf.yaml_ and add the following line under the `fluids
 
 ### Usage
 
-The _rc.local_ script can be used to start _headlesspi.py_ on startup. This method may be deprecated, as it's a bit less reliable than creating a systemd service, but it's a bit quicker to set up. Edit the file _/etc/rc.local_ as root (e.g. `sudo vi /etc/rc.local`) and add the following above the `exit 0` line:
+The _rc.local_ script can be used to start _headlesspi.py_ on startup. This method may be deprecated, as it's a bit less reliable than [creating a systemd service](Programs#run-squishboxpy-on-startup), but it's a bit quicker to set up. Edit the file _/etc/rc.local_ as root (e.g. `sudo vi /etc/rc.local`) and add the following above the `exit 0` line:
 ```
 sudo python3 /home/pi/headlesspi.py &
 ```
@@ -185,5 +185,5 @@ The script will start when the Pi is rebooted. The script will repeatedly blink 
 - 2 blinks = error in _SquishBox/squishboxconf.yaml_ configuration file
 - 3 blinks = error in bank file
 
-The script will load the `currentbank` file pointed to in the configuration file. Pressing the buttons on your controller assigned to _INC_CC_ and _DEC_CC_ will change the patch. You can run _wxfluidpatcher.pyw_ on a desktop machine to remotely connect to the Pi and add/edit patches.
+The script will load the `currentbank` file pointed to in the configuration file. Pressing the buttons on your controller assigned to _INC_CC_ and _DEC_CC_ will change the patch. You can run [_wxfluidpatcher.pyw_](Programs#wxfluidpatcherpyw) on a desktop machine to remotely connect to the Pi and add/edit patches.
 
