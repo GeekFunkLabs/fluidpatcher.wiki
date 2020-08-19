@@ -5,7 +5,7 @@ Very briefly, YAML files store data, either as lists or as mappings (sets of `<k
 ## Structure
 
 Example bank file (explanation below): 
-```
+```yaml
 patches:
   FM Piano:
     1: FM Piano.sf2:000:000 
