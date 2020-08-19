@@ -34,26 +34,15 @@ git clone https://github.com/albedozero/fluidpatcher.git
 
 ### Usage
 
+Double click the *wxfluidpatcher.py* script or the FluidPatcher shortcut created by the installer. The program has a text-editor-like interface, and loads the `currentbank` from the configuration file. Any attached MIDI controllers are detected and connected to FluidSynth. You can select patches using the toolbar buttons or drop-down menu. If you type changes into the bank, pressing the _Refresh_ button will parse your edits and reflect the changes in FluidSynth.
 
-These programs allow you to open a [bank file](Bank-Files) in an editor window, switch between patches in the bank using the keyboard, and play notes using an attached MIDI controller. You can make changes to the bank and "refresh" to re-read the bank file and hear the effect of your edits live. There is also functionality for opening a soundfont file and switching through its presets so you can play them on your controller to hear what they sound like before adding them to a patch.
-
-Double click the *wxfluidpatcher.py* script or the FluidPatcher shortcut created by the installer. FluidSynth must be in your path or in the same directory as FluidPatcher. The *patcherconf.yaml* [config file](https://github.com/albedozero/fluidpatcher/wiki/Config-Files) contains system-wide settings.
-
-Bank files are stored in the *SquishBox/banks* directory. The example bank file includes comments to help explain the format and highlight some of the capabilities of patches. Soundfonts are stored in *SquishBox/sf2*. A few sample fonts are provided, and many more can be found on the internet or created/edited/tweaked with software - such as the excellent [Polyphone](https://www.polyphone-soundfonts.com/). The included *ModWaves.sf2* soundfont demonstrates using modulators in a soundfont to expose FluidSynth's performance capabilities. In this case, control changes (CC) 70 and 74 are mapped to the filter's cutoff and resonance, allowing these to be controlled dynamically with FluidPatcher.
-
-Open a command prompt (i.e. Win+R and cmd on Windows) and type
-```
-python bankedit.py
-```
-If you have Python 2 and 3 both installed you may have to type `python3` on the command line above instead. In default Python installations, _.pyw_ files will be run as GUI applications as long as the correct Python interpreter is in your path, so double-clicking _wxfluidpatcher.pyw_ should work as well.
-
-When you load a bank file, its contents will appear in the editor window. Changes you type into the bank will not take effect until you "Refresh" the bank. If you make some errors in formatting the bank file, the program will attempt to identifying them without applying the changes. Opening a soundfont directly will create a new window in which you can scroll through all the presets in the font and hear what they sound like by playing on channel 1 of your MIDI controller.
+Banks can be loaded and saved from the _File_ menu. _Browse Soundfont_ opens a single soundfont file and lists all its presets so you can play them on channel 1 of your controller to hear what they sound like before adding them to a patch. The _Tools_ menu allows you to edit the configuration file and _Remote Link_ to a Pi running _squishbox.py_ or _headlesspi.py_. Once connected, changing patches and loading/saving banks will all take place on the Pi, allowing you to create/edit patches using the user-friendly graphical interface.
 
 ## squishbox.py
 
 ### Setup
 
-The [SquishBox](http://geekfunklabs.com/hardware/squishbox/) is designed by [Geek Funk Labs](http://geekfunklabs.com/), where you can obtain an SD card image providing all the software for the Squishbox. If you want to install the software on an existing system, read on.
+The [SquishBox](http://geekfunklabs.com/hardware/squishbox/) is designed by [Geek Funk Labs](http://geekfunklabs.com/), where you can obtain an SD card image providing all the software for the Squishbox. You can also find information on building/purchasing your own SquishBox. If you want to set up _squishbox.py_ on an existing system, read on.
 
 To begin, install necessary software on the Raspberry Pi. Give your system the latest updates by entering the following at a command prompt:
 ```
@@ -142,7 +131,7 @@ Now _squishbox.py_ will be started when you next reboot.
 
 ### Usage
 
-The _squishbox.py_ script is written to run on a Raspberry Pi in an enclosure with two buttons and a 16x2 character LCD, creating an open source MIDI sound module. The _stompboxpi.py_ script provides functions to control the buttons and LCD. The buttons allow selecting of different patches and various functions such as loading/saving banks and patches, browsing soundfonts, etc.
+The _squishbox.py_ script is written to run on a Raspberry Pi in an enclosure with two buttons and a 16x2 character LCD, creating an open source MIDI sound module. The current patch is displayed on the LCD, and you can switch between patches by tapping the buttons. Holding the right button for ~2 seconds accesses a menu where you can add/rename patches, load/save banks, open a soundfont to browse through its sounds, and adjust effect settings. Holding the left button for ~2 seconds opens the options menu, for shutting down the SquishBox, changing wifi settings, reconnecting MIDI devices, and loading soundfonts from a USB stick. A full PDF [Manual](http://geekfunklabs.com/hardware/squishbox/) can be obtained from Geek Funk Labs.
 
 ## headlesspi.py
 This script, when it's set to run on startup, turns a Raspberry Pi into a standalone MIDI sound module. It's more minimalistic than the SquishBox, but doesn't require any extra hardware other than the Pi and a MIDI controller.
