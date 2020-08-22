@@ -131,7 +131,7 @@ Now _squishbox.py_ will be started when you next reboot.
 
 ### Usage
 
-The _squishbox.py_ script is written to run on a Raspberry Pi in an enclosure with two buttons and a 16x2 character LCD, creating an open source MIDI sound module. The current patch is displayed on the LCD, and you can switch between patches by tapping the buttons. Holding the right button for ~2 seconds accesses a menu where you can add/rename patches, load/save banks, open a soundfont to browse through its sounds, and adjust effect settings. Holding the left button for ~2 seconds opens the options menu, for shutting down the SquishBox, changing wifi settings, reconnecting MIDI devices, and loading soundfonts from a USB stick. A full PDF [Manual](http://geekfunklabs.com/hardware/squishbox/) can be obtained from Geek Funk Labs.
+The _squishbox.py_ script is written to run on a Raspberry Pi in an enclosure with two buttons and a 16x2 character LCD, creating an open source MIDI sound module. The current patch is displayed on the LCD, and you can switch between patches by tapping the buttons. Holding the right button for ~2 seconds accesses a menu where you can add/rename patches, load/save banks, open a soundfont to browse through its sounds, and adjust effect settings. Holding the left button for ~2 seconds opens the options menu, for shutting down the SquishBox, changing wifi settings, reconnecting MIDI devices, and loading soundfonts from a USB stick.
 
 ## headlesspi.py
 This script, when it's set to run on startup, turns a Raspberry Pi into a standalone MIDI sound module. It's more minimalistic than the SquishBox, but doesn't require any extra hardware other than the Pi and a MIDI controller.
@@ -145,33 +145,18 @@ git clone https://github.com/albedozero/fluidpatcher.git
 cp -r fluidpatcher/* /home/pi
 ```
 
-Edit the _headlesspi.py_ script and modify the values of _SELECT_CH_, _DEC_CC_, and _INC_CC_ to correspond to buttons on your MIDI controller - or reprogram two of the buttons on your controller to send momentary CC messages 27 and 28.
+Edit the _headlesspi.py_ script and modify the values of _SELECT_CH_, _DEC_CC_, and _INC_CC_ to correspond to buttons on your MIDI controller - or reprogram two of the buttons on your controller to send momentary CC messages 27 and 28. Run `alsamixer` and make sure your volume is turned up.
 
-Finally, run `alsamixer` and make sure your volume is turned up. Now, unplug the monitor and keyboard (if using), connect your headphones and MIDI controller, and reboot!
-
----
-
-If you want to use a USB sound card instead of the Raspberry Pi's headphone jack:
-
-Edit _/boot/config.txt_ and comment (#) out the following line:
-```
-dtparam=audio=on
-```
-
-Edit _Squishbox/squishboxconf.yaml_ and add the following line under the `fluidsettings:` line:
-```
-  audio.alsa.device: hw:0
-```
-
-### Usage
-
-The _rc.local_ script can be used to start _headlesspi.py_ on startup. This method may be deprecated, as it's a bit less reliable than [creating a systemd service](Programs#run-squishboxpy-on-startup), but it's a bit quicker to set up. Edit the file _/etc/rc.local_ as root (e.g. `sudo vi /etc/rc.local`) and add the following above the `exit 0` line:
+The _rc.local_ script can be used to start _headlesspi.py_ on startup. You could instead [create a systemd service](Programs#run-squishboxpy-on-startup), but this is a bit quicker to set up. Edit the file _/etc/rc.local_ as root (e.g. `sudo vi /etc/rc.local`) and add the following above the `exit 0` line:
 ```
 sudo python3 /home/pi/headlesspi.py &
 ```
 
-The script will start when the Pi is rebooted. The script will repeatedly blink the onboard LED of the Pi if an error occurs.
-- 2 blinks = error in _SquishBox/squishboxconf.yaml_ configuration file
+### Usage
+
+
+Plug in headphones and your MIDI controller and start up your Raspberry Pi.   Startup takes 10-20 seconds, and then you should be able to play. The script will repeatedly blink the onboard LED of the Pi if an error occurs.
+- 2 blinks = error in config file
 - 3 blinks = error in bank file
 
 The script will load the `currentbank` file pointed to in the configuration file. Pressing the buttons on your controller assigned to _INC_CC_ and _DEC_CC_ will change the patch. You can run [_wxfluidpatcher.pyw_](Programs#wxfluidpatcherpyw) on a desktop machine to remotely connect to the Pi and add/edit patches.
