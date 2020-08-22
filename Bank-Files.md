@@ -74,7 +74,7 @@ Patches can also contain keywords to define various settings/actions. Most keywo
 - `effects` - a list of [LADSPA](https://github.com/FluidSynth/fluidsynth/blob/master/doc/ladspa.md) effects to activate, along with settings. Still a beta feature - effects must be installed separately.
   - `lib`(required) - the path to the effect plugin file (_.dll_, _.so_, etc. depending on system)
   - `plugin` - the name of the plugin within the file, required if there's more than one
-  - `audioports` - _stereo_, _mono_, or a list of the audio input and output ports in the plugin. _Stereo_ assumes `['Input L', 'Input R', 'Output L', 'Output R']`, and _mono_ assumes `['Input', 'Output']`, but if the plugin author names their ports differently you must specify. Default is stereo.
+  - `audioports` - _stereo_, _mono_, or a list of the audio input and output ports in the plugin. _Stereo_ assumes `['Input L', 'Input R', 'Output L', 'Output R']`, and _mono_ assumes `['Input', 'Output']`. If the plugin author names their ports differently you can give them explicitly. Default is stereo.
   - `controls` - a list of mappings describing initial settings for effect parameters and/or CC messages with which to control them dynamically
     - `port`(required) - the name of the effect parameter
     - `val` - the initial value to set
