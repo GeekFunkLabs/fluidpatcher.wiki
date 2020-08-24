@@ -2,7 +2,7 @@ This repository includes several programs as Python scripts that let you use Flu
 
 _Squishbox.py_ runs on a Raspberry Pi with an added character LCD and a couple of buttons for switching patches and changing settings. _Headlesspi.py_ also runs on a Pi, but without a screen or buttons or any extra hardware - you instead switch patches by sending control change messages with the buttons on your controller. It's useful for trying out the software or building a sound module on the super-cheap.
 
-_Wxfluidpatcher.pyw_ is a desktop (GUI) program that should work on any platform (Windows, Linux, OS X) where Python 3 and FluidSynth can be installed. It's also useful for trying out the software or as a standalone software synth, but it can also connect to a Pi running _squishbox.py_ or _headlesspi.py_ and control it and manage patches and banks, acting as a more versatile/user-friendly patch editor/tester.
+_Wxfluidpatcher.pyw_ is a desktop (GUI) program that should work on any platform (Windows, Linux, MacOS) where Python 3 and FluidSynth can be installed. It's also useful for trying out the software or as a standalone software synth, but it can also connect to a Pi running _squishbox.py_ or _headlesspi.py_ and control it and manage patches and banks, acting as a more versatile/user-friendly patch editor/tester.
 
 ## wxfluidpatcher.pyw
 
