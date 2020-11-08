@@ -36,11 +36,12 @@ Convert a Python object to a YAML document. Wraps `oyaml.safe_dump`.
 
 ## class Patcher
 
-**patcher.Patcher**(_cfgfile=""_)
+**patcher.Patcher**(_cfgfile="", fluidsettings={}_)
 
 A generic Python object that provides a portable public interface to all of FluidPatcher's functionality
 - Parameters:
   - _cfgfile_: YAML-formatted file with settings for FluidPatcher/FluidSynth
+  - _fluidsettings_: a dict of settings to pass directly to FluidSynth
 
 ### Public Attributes
 
