@@ -49,7 +49,7 @@ A generic Python object that provides a portable public interface to all of Flui
 - _bankdir_: directory where banks are stored
 - _plugindir_ : path to effects plugins
 - _currentbank_: the filename of the last bank loaded
-- _sfpresets_: when a single soundfont is loaded for browsing, a list of all presets in the soundfont; otherwise empty. Each element of the list is an _SFPreset_ object with the attributes _name_ (the preset name), _bank_, and _prog_. Can be used to check when Patcher is in soundfont browsing state.
+- _sfpresets_: when in single-soundfont-browsing state, a list of all presets in the soundfont; otherwise empty. Each element of the list is an _[SFPreset](https://github.com/albedozero/fluidpatcher/blob/5b39a721d2988c00ebbd882260186adcb126390e/patcher/yamlext.py#L9)_ object with the attributes _name_ (the preset name), _bank_, and _prog_.
 
 ### Public Methods
 
