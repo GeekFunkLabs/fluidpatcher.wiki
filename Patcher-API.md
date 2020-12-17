@@ -53,6 +53,13 @@ A generic Python object that provides a portable public interface to all of Flui
 
 ### Public Methods
 
+**read_config**(_self_)
+
+Read the config file associated with the Patcher on creation
+- Parameters:
+  - none
+- Returns: the contents of the config file
+
 **write_config**(_self_)
 
 If a config file was used to create the Patcher, write updated values/settings to it
@@ -64,8 +71,8 @@ If a config file was used to create the Patcher, write updated values/settings t
 
 Load a bank file, apply any FluidSynth settings specified in the bank, load all necessary soundfonts and unload any unneeded ones to save memory
 - Parameters:
-  - _bank_: bank file to load; if not provided, 'currentbank' from config file will be used
-- Returns: nothing
+  - _bank_: bank file to load or raw yaml string; if not provided, 'currentbank' from config file will be used
+- Returns: the contents of the bank file
 
 **save_bank**(_self, bankfile="", raw=""_)
 
@@ -79,8 +86,15 @@ Save the current bank to a file
 
 Get the name of a patch in the loaded bank by its index
 - Parameters:
-  - _patch_index_: index of the patch, optional
-- Returns: the patch name, or a list of all patch names if index is not provided
+  - _patch_index_: index of the patch
+- Returns: the patch name
+
+**patch_names**(_self_)
+
+Get a list of all patch names
+- Parameters:
+  - none
+- Returns: a list of all patch names
 
 **patch_index**(_self, patch_name_)
 
@@ -146,12 +160,13 @@ Get the current value of a fluidsynth [setting](http://www.fluidsynth.org/api/fl
   - _opt_: setting name
 - Returns: the setting's current value as float, int, or str
 
-**fluid_set**(_self, opt, val_)
+**fluid_set**(_self, opt, val, updatebank=False_)
 
 Change a fluidsynth setting
 - Parameters:
   - _opt_: setting name
   - _val_: new value to set
+  - _updatebank_: if True, add/update the fluidsetting in the current bank in memory
 - Returns: nothing
 
 **link_cc**(_self, target, link='', type='effect', xfrm=RouterSpec(0, 127, 1, 0), **kwargs_)
