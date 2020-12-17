@@ -43,13 +43,13 @@ A generic Python object that provides a portable public interface to all of Flui
   - _cfgfile_: YAML-formatted file with settings for FluidPatcher/FluidSynth
   - _fluidsettings_: a dict of settings to pass directly to FluidSynth
 
-### Public Attributes
+### Public Attributes/Properties
 
 - _sfdir_: directory where soundfonts are stored
 - _bankdir_: directory where banks are stored
 - _plugindir_ : path to effects plugins
-- _cfg['currentbank']_: the filename of the last bank loaded
-- _sfpresets_: a list of presets in the loaded soundfont. Each element of the list is an _SFPreset_ object with the attributes _name_ (the preset name), _bank_, and _prog_
+- _currentbank_: the filename of the last bank loaded
+- _sfpresets_: when a single soundfont is loaded for browsing, a list of all presets in the soundfont; otherwise empty. Each element of the list is an _SFPreset_ object with the attributes _name_ (the preset name), _bank_, and _prog_. Can be used to check when Patcher is in soundfont browsing state.
 
 ### Public Methods
 
