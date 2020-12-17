@@ -145,7 +145,7 @@ git clone https://github.com/albedozero/fluidpatcher.git
 cp -r fluidpatcher/* /home/pi
 ```
 
-Edit the _headlesspi.py_ script and modify the values of _SELECT_CH_, _DEC_CC_, and _INC_CC_ to correspond to buttons on your MIDI controller - or reprogram two of the buttons on your controller to send momentary CC messages 27 and 28. Run `alsamixer` and make sure your volume is turned up.
+Edit the _headlesspi.py_ script and modify the values of _SELECT_CH_, _DEC_CC_, and _INC_CC_ to correspond to buttons on your MIDI controller - or reprogram two of the buttons on your controller to send momentary CC messages 27 and 28. If you instead want to select the patch using a knob/slider, uncomment the line containing SELECT_CC and modify the value as needed. Run `alsamixer` and make sure your volume is turned up.
 
 The _rc.local_ script can be used to start _headlesspi.py_ on startup. You could instead [create a systemd service](Programs#run-squishboxpy-on-startup), but this is a bit quicker to set up. Edit the file _/etc/rc.local_ as root (e.g. `sudo vi /etc/rc.local`) and add the following above the `exit 0` line:
 ```
@@ -155,9 +155,10 @@ sudo python3 /home/pi/headlesspi.py &
 ### Usage
 
 
-Plug in headphones and your MIDI controller and start up your Raspberry Pi.   Startup takes 10-20 seconds, and then you should be able to play. The script will repeatedly blink the onboard LED of the Pi if an error occurs.
+Plug in headphones and your MIDI controller and start up your Raspberry Pi. The red power LED is used for visual feedback. Once the program starts the LED will turn off. It will blink once when you switch patches, and will blink repeatedly if an error occurs.
 - 2 blinks = error in config file
 - 3 blinks = error in bank file
+- 4 blinks = other error
 
 The script will load the `currentbank` file pointed to in the configuration file. Pressing the buttons on your controller assigned to _INC_CC_ and _DEC_CC_ will change the patch. You can run [_wxfluidpatcher.pyw_](Programs#wxfluidpatcherpyw) on a desktop machine to remotely connect to the Pi and add/edit patches.
 
