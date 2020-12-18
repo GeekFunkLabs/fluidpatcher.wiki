@@ -45,10 +45,12 @@ A generic Python object that provides a portable public interface to all of Flui
 
 ### Public Attributes/Properties
 
+- _cfgfile_: file used to configure this Patcher
+- _cfg_: data structure holding config info
 - _sfdir_: directory where soundfonts are stored
 - _bankdir_: directory where banks are stored
 - _plugindir_ : path to effects plugins
-- _currentbank_: the filename of the last bank loaded
+- _currentbank_: the filename of the current bank
 - _sfpresets_: when in single-soundfont-browsing state, a list of all presets in the soundfont; otherwise empty. Each element of the list is an _[SFPreset](https://github.com/albedozero/fluidpatcher/blob/5b39a721d2988c00ebbd882260186adcb126390e/patcher/yamlext.py#L9)_ object with the attributes _name_ (the preset name), _bank_, and _prog_.
 
 ### Public Methods
