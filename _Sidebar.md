@@ -1,6 +1,6 @@
 ### [Home](https://github.com/albedozero/fluidpatcher/wiki)
 ### [Programs](Programs)
-- [wxfluidpatcher.pyw](Programs#wxfluidpatcherpyw)
+- [fluidpatcher.pyw](Programs#fluidpatcherpyw)
 - [squishbox.py](Programs#squishboxpy)
 - [headlesspi.py](Programs#headlesspipy)
 ### [Bank Files](Bank-Files)
