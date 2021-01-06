@@ -2,9 +2,9 @@ This repository includes several programs as Python scripts that let you use Flu
 
 _Squishbox.py_ runs on a Raspberry Pi with an added character LCD and a couple of buttons for switching patches and changing settings. _Headlesspi.py_ also runs on a Pi, but without a screen or buttons or any extra hardware - you instead switch patches by sending control change messages with the buttons on your controller. It's useful for trying out the software or building a sound module on the super-cheap.
 
-_Wxfluidpatcher.pyw_ is a desktop (GUI) program that should work on any platform (Windows, Linux, MacOS) where Python 3 and FluidSynth can be installed. It's also useful for trying out the software or as a standalone software synth, but it can also connect to a Pi running _squishbox.py_ or _headlesspi.py_ and control it and manage patches and banks, acting as a more versatile/user-friendly patch editor/tester.
+_Fluidpatcher.pyw_ is a desktop (GUI) program that should work on any platform (Windows, Linux, MacOS) where Python 3 and FluidSynth can be installed. It's also useful for trying out the software or as a standalone software synth, but it can also connect to a Pi running _squishbox.py_ or _headlesspi.py_ and control it and manage patches and banks, acting as a more versatile/user-friendly patch editor/tester.
 
-## wxfluidpatcher.pyw
+## fluidpatcher.pyw
 
 ### Setup
 Install [Python 3](https://python.org) if you don't already have it. The _pip_ utility is used to install additional needed Python packages. On systems with both Python 2 and 3 installed, you may need to specify `python3` and `pip3` in the commands below. FluidSynth must also be installed - you can follow these directions, or see the FluidSynth wiki on [building from source](https://github.com/FluidSynth/fluidsynth/wiki/BuildingWithCMake) for the latest version.
@@ -34,7 +34,7 @@ git clone https://github.com/albedozero/fluidpatcher.git
 
 ### Usage
 
-Double click the *wxfluidpatcher.py* script or the FluidPatcher shortcut created by the installer. The program has a text-editor-like interface, and loads the `currentbank` from the configuration file. Any attached MIDI controllers are detected and connected to FluidSynth. You can select patches using the toolbar buttons or drop-down menu. If you type changes into the bank, pressing the _Refresh_ button will parse your edits and reflect the changes in FluidSynth.
+Double click the *fluidpatcher.py* script or the FluidPatcher shortcut created by the installer. The program has a text-editor-like interface, and loads the `currentbank` from the configuration file. Any attached MIDI controllers are detected and connected to FluidSynth. You can select patches using the toolbar buttons or drop-down menu. If you type changes into the bank, pressing the _Refresh_ button will parse your edits and reflect the changes in FluidSynth.
 
 Banks can be loaded and saved from the _File_ menu. _Browse Soundfont_ opens a single soundfont file and lists all its presets so you can play them on channel 1 of your controller to hear what they sound like before adding them to a patch. The _Tools_ menu allows you to edit the configuration file and _Remote Link_ to a Pi running _squishbox.py_ or _headlesspi.py_. Once connected, changing patches and loading/saving banks will all take place on the Pi, allowing you to create/edit patches using the user-friendly graphical interface.
 
@@ -160,5 +160,5 @@ Plug in headphones and your MIDI controller and start up your Raspberry Pi. The 
 - 3 blinks = error in bank file
 - 4 blinks = other error
 
-The script will load the `currentbank` file pointed to in the configuration file. Pressing the buttons on your controller assigned to _INC_CC_ and _DEC_CC_ will change the patch. You can run [_wxfluidpatcher.pyw_](Programs#wxfluidpatcherpyw) on a desktop machine to remotely connect to the Pi and add/edit patches.
+The script will load the `currentbank` file pointed to in the configuration file. Pressing the buttons on your controller assigned to _INC_CC_ and _DEC_CC_ will change the patch. You can run [_fluidpatcher.pyw_](Programs#fluidpatcherpyw) on a desktop machine to remotely connect to the Pi and add/edit patches.
 
