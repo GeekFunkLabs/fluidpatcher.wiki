@@ -19,20 +19,19 @@ First, a Patcher instance is created with a [config file](Config-Files) as its a
 
 ## Public Functions
 
-**read_yaml**(_stream_)
+**read_yaml**(_text_)
 
-Converts a YAML document, including the additional formatting specifications defined by _yamlext.py_, to a Python object. Wraps `oyaml.safe_load` so that dangerous embedded code will have no effect. Common intended use is to verify formatting of a YAML document is correct.
+Converts a YAML text stream, which can be a single document or multiple (separated by `---`), into a Python object using the additional FluidPatcher-specific formatting specifications defined by _yamlext.py_. Wraps _oyaml.safe_load_ so that dangerous embedded code will have no effect.
 - Parameters:
-  - _stream_: a string or file object
-- Returns: a Python object (dict)
+  - _text_: YAML string
+- Returns: a dict or list of dicts if there were multiple documents in the stream
 
-**write_yaml**(_data, stream=None_)
+**write_yaml**(_*args_)
 
-Convert a Python object to a YAML document. Wraps `oyaml.safe_dump`.
+Convert a Python object(s) to a (FluidPatcher-style) YAML stream. Wraps `oyaml.safe_dump`.
 - Parameters:
-  - _data_: the Python object to convert
-  - _stream_: optional file object to which to write the YAML document
-- Returns: the converted Python object as a YAML document
+  - _*args_: one or more Python objects to convert
+- Returns: a YAML string
 
 ## class Patcher
 
