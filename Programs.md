@@ -59,7 +59,7 @@ Obtain the fluidpatcher code and move it to your home directory by entering
 git clone https://github.com/albedozero/fluidpatcher.git
 cp -r fluidpatcher/* /home/pi
 ```
-#### Compile Fluidynth (optional)
+#### Compile Fluidynth
 
 The version of FluidSynth available in the default repository (i.e. via `apt`) is only 1.6. This will work fine, but the latest version is well past 2.0 and includes bug fixes and nice features like portamento and automatically linking to your MIDI devices if you connect or swap them after starting the program. Fortunately, compiling it yourself on Raspberry Pi is fairly simple. Obtain the source code by entering
 ```
