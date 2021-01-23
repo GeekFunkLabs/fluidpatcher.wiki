@@ -5,13 +5,13 @@ Config files are in standard [YAML](https://yaml.org/) format. Very briefly, YAM
 Config files have the following structure:
 
 ```yaml
-soundfontdir: [root path where soundfonts are stored {sf2}]
-bankdir: [root path where bank files are stored {banks}]
-plugindir: [location of LADSPA effects {/usr/lib/ladspa}]
-currentbank: [last bank loaded {''}]
+soundfontdir: <root path where soundfonts are stored {sf2}>
+bankdir: <root path where bank files are stored {banks}>
+plugindir: <location of LADSPA effects {/usr/lib/ladspa}>
+currentbank: <last bank loaded {''}>
 fluidsettings:
-  [name1]: [value1]
-  [name2]: [value2]
+  <name1>: <value1>
+  <name2>: <value2>
   ...
 ```
 
