@@ -64,7 +64,7 @@ Patches can also contain keywords to define various settings/actions. Most keywo
 
 - `cc` - a list of control change messages to send when the patch is selected, specified as `<MIDI channel>/<CC number>=<value>`
 
-- `sysex` - a list of SYSEX messages to send. Each message is itself a list where the first element is the port name to send the message to, and the remaining elements are either a list of SYSEX bytes to send (as decimal or hex), or the name of a SYSEX file to dump to the specified port.
+- `sysex` - a list of SYSEX messages to send. Each message is itself a list where the first element is the port name of the MIDI controller to send the message to, and the remaining elements are either a list of SYSEX bytes to send (as decimal or hex), or the name of a SYSEX file to dump to the specified port.
 
 - `cclinks` - a list of mappings, each of which describes a way to control some parameter  using a CC message
   - `target` - the parameter to modify, e.g. the FluidSynth setting
