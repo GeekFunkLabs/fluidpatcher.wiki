@@ -14,7 +14,7 @@ Download and install Python 3 from python.org - this includes _pip_. Enter the f
 ```
 pip install oyaml wxpython mido python-rtmidi
 ```
-Run the setup program in the [release](https://github.com/albedozero/fluidpatcher/releases) of FluidPatcher - this will include a recent build of FluidSynth.
+Download the [latest build of FluidSynth](https://github.com/FluidSynth/fluidsynth/releases/latest) and put it in the same directory as FluidPatcher, or somewhere in your Windows _%PATH%_ variable. Get a copy of the _FluidGM_ soundfont and store it in the SquishBox/sf2 directory as `FluidGM_R3.sf2`.
 
 #### Linux
 ```
@@ -25,18 +25,20 @@ cp -r fluidpatcher/* /home/pi
 ```
 On a Raspberry Pi, add `sudo pip3 install RPLCD RPi.GPIO`.
 
-#### Mac OS X
+#### MacOS
 ```
 brew install fluidsynth git python3-pip
 sudo pip3 install oyaml mido python-rtmidi wxpython
 git clone https://github.com/albedozero/fluidpatcher.git
 ```
 
+On Linux and MacOS, enter `ln -s /usr/share/sounds/sf2/FluidR3_GM.sf2 fluidpatcher/SquishBox/sf2/` to create a link to the installed _FluidGM_ soundfont that is used by the default bank.
+
 ### Usage
 
 Double click the *fluidpatcher.py* script or the FluidPatcher shortcut created by the installer. The program has a text-editor-like interface, and loads the `currentbank` from the configuration file. Any attached MIDI controllers are detected and connected to FluidSynth. You can select patches using the toolbar buttons or drop-down menu. If you type changes into the bank, pressing the _Refresh_ button will parse your edits and reflect the changes in FluidSynth.
 
-Banks can be loaded and saved from the _File_ menu. _Browse Soundfont_ opens a single soundfont file and lists all its presets so you can play them on channel 1 of your controller to hear what they sound like before adding them to a patch. The _Tools_ menu allows you to edit the configuration file and _Remote Link_ to a Pi running _squishbox.py_ or _headlesspi.py_. Once connected, changing patches and loading/saving banks will all take place on the Pi, allowing you to create/edit patches using the user-friendly graphical interface.
+Banks can be loaded and saved from the _File_ menu. _Choose Preset_ opens a single soundfont file and lists all its presets so you can play them on channel 1 of your controller to hear what they sound like before adding them to a patch. _Remote Link_ allows you to connect to a Pi running _squishbox.py_ or _headlesspi.py_. Once connected, changing patches and loading/saving banks will all take place on the Pi, allowing you to create/edit patches using the user-friendly graphical interface.
 
 ## squishbox.py
 
@@ -116,7 +118,7 @@ After=local-fs.target
 [Service]
 Type=simple
 ExecStart=/home/pi/squishbox.py
-User=root
+User=pi
 WorkingDirectory=/home/pi
 Restart=on-failure
 
@@ -140,20 +142,20 @@ This script, when it's set to run on startup, turns a Raspberry Pi into a standa
 Connect to your Pi via ssh or plug in a keyboard and monitor and type in the following commands to install the required software:
 ```
 sudo apt install git fluidsynth python3-pip python3-wxgtk4.0
-sudo pip3 install oyaml mido python-rtmidi RPLCD RPi.GPIO
+sudo pip3 install oyaml mido python-rtmidi
 git clone https://github.com/albedozero/fluidpatcher.git
 cp -r fluidpatcher/* /home/pi
+ln -s /usr/share/sounds/sf2/FluidR3_GM.sf2 fluidpatcher/SquishBox/sf2/
 ```
 
-Edit the _headlesspi.py_ script and modify the values of _SELECT_CH_, _DEC_CC_, and _INC_CC_ to correspond to buttons on your MIDI controller - or reprogram two of the buttons on your controller to send momentary CC messages 27 and 28. If you instead want to select the patch using a knob/slider, uncomment the line containing SELECT_CC and modify the value as needed. Run `alsamixer` and make sure your volume is turned up.
+Edit the _headlesspi.py_ script and modify and/or uncomment the values at the top of the script to correspond to buttons/knobs on your controller. Run `alsamixer` and make sure your volume is turned up.
 
 The _rc.local_ script can be used to start _headlesspi.py_ on startup. You could instead [create a systemd service](Programs#run-squishboxpy-on-startup), but this is a bit quicker to set up. Edit the file _/etc/rc.local_ as root (e.g. `sudo vi /etc/rc.local`) and add the following above the `exit 0` line:
 ```
-sudo python3 /home/pi/headlesspi.py &
+python3 /home/pi/headlesspi.py &
 ```
 
 ### Usage
-
 
 Plug in headphones and your MIDI controller and start up your Raspberry Pi. The red power LED is used for visual feedback. Once the program starts the LED will turn off. It will blink once when you switch patches, and will blink repeatedly if an error occurs.
 - 2 blinks = error in config file
