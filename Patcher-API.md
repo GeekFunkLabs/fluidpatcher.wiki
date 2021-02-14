@@ -1,13 +1,14 @@
-All the code necessary to create implementations of FluidPatcher is contained in the _patcher/_ directory of this repository. Import `patcher` in a Python script to share the same functionality and bank file format. The "public" interface is accessed by creating an instance of a "Patcher" object.
+All the code necessary to create implementations of FluidPatcher is contained in the _patcher/_ directory of this repository. Import `patcher` in a Python script to share the same functionality and bank file format, and create a "Patcher" object to start FluidSynth and load your banks and patches.
 
 ## Example
 
 ```python
 import patcher
 
-cfgfile = 'patcherconf.yaml'
+cfgfile = 'myconf.yaml'
+bankfile = 'mybank.yaml'
 p = patcher.Patcher(cfgfile)
-p.load_bank()
+p.load_bank(bankfile)
 
 n = 0
 while True:
@@ -15,7 +16,6 @@ while True:
     print("Patch %d/%d: %s" % (n + 1, p.patches_count(), p.patch_name(n)))
     n = int(input("select patch: ")) - 1
 ```
-First, a Patcher instance is created with a [config file](Config-Files) as its argument, telling patcher where [bank files](Bank-Files) and soundfonts are stored, the name of the first bank file to load, and what settings to pass to FluidSynth on startup. This starts FluidSynth in a separate thread. When `load_bank` is called with no arguments, it loads the last bank used. The function `select_patch` will accept a number or the patch name. Most recent versions of FluidSynth will automatically connect to any attached MIDI input devices, so playing notes on an attached controller will make sounds according to the selected patch from the loaded bank file.
 
 ## Public Functions
 
@@ -37,7 +37,7 @@ Convert a Python object(s) to a (FluidPatcher-style) YAML stream. Wraps `oyaml.s
 
 **patcher.Patcher**(_cfgfile="", fluidsettings={}_)
 
-A generic Python object that provides a portable public interface to all of FluidPatcher's functionality
+A generic Python object that handles patches and banks and starts an instance of FluidSynth in a separate thread.
 - Parameters:
   - _cfgfile_: YAML-formatted file with settings for FluidPatcher/FluidSynth
   - _fluidsettings_: a dict of settings to pass directly to FluidSynth
