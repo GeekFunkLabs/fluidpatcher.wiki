@@ -5,7 +5,4 @@
 - [headlesspi.py](Programs#headlesspipy)
 ### [Bank Files](Bank-Files)
 ### [Config Files](Config-Files)
-### [API](Patcher-API)
-- [Example](Patcher-API#example)
-- [class Patcher](Patcher-API#class-patcher)
-- [Public Methods](Patcher-API#public-methods)
+### [API](https://github.com/albedozero/fluidpatcher/blob/master/utils/README.md)
