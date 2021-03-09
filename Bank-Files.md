@@ -45,6 +45,9 @@ fluidsettings:
 
 cclinks:
 - {target: synth.reverb.room-size, link: 1/18, xfrm: 0-127*0.008+0}
+
+init:
+  cc: [3/7=801, 1/73=0, 1/74=0]
 ```
 
 Individual patches are denoted by the names in the `patches` item. Patches can contain instrument settings for any number of MIDI channels, given as 
@@ -53,14 +56,14 @@ Individual patches are denoted by the names in the `patches` item. Patches can c
 
 MIDI channel numbers in bank files are numbered starting with channel 1, the way they are on virtually all synthesizers, controllers, DAWs, etc. This is in contrast to FluidSynth, which numbers channels beginning with 0. Patcher handles all of the translation between channel numbering schemes.
 
-Patches can also contain keywords to define various settings/actions. Most keywords can be used at bank-level (i.e. no indentation) or within individual patches. When a patch is selected, bank-level keywords are applied first, then patch-level.
+The keywords below are used to define various settings or messages to send, and can be used at bank-level (i.e. no indentation), within individual patches, or in an optional `init` item. When a patch is selected, bank-level keywords are applied first, then patch-level. Keywords in the `init` item are applied _once_, when the bank is first loaded.
 
 - `router_rules` - a list of rules for how FluidSynth should route MIDI messages. Each rule is a mapping described by the keywords below. A rule can also be `clear` - which clears all MIDI router rules, or `default` - which adds default routing rules for all MIDI message types.
   - `type`(required) - The type of message to route. The value can be `note`, `cc`, `prog`, `pbend`, `kpress`, or `cpress`.
   - `par1` or `par2` - Parameter 1 and 2 of the rule. The value takes the form `<min>-<max>*<mul>+<add>`. Only messages values in the range *min* to *max* are accepted; they are multiplied by *mul*, then summed with *add* (`-` instead of `+` subtracts). Scientific note names, such as *C#4* or *Eb7* are also understood. If _par1_ or _par2_ is not given, all values will be sent as-is.
   - `chan` - Which channels to route the messages from/to. The value can take the same form as for *par1* and *par2*, or can instead have the form `<from_min>-<from_max>=<to_min>-<to_max>`, in which case messages from each channel in the range *from_min* to *from_max* will be routed to every channel in the range *to_min* to *to_max*. If not given, messages are routed to the same channel from which they are received.
 
-- `fluidsettings` - a mapping of FluidSynth [settings](http://www.fluidsynth.org/api/fluidsettings.xml) to values. Allowed only at bank level, and values are set once, when the bank is loaded
+- `fluidsettings` - a mapping of FluidSynth [settings](http://www.fluidsynth.org/api/fluidsettings.xml) to values.
 
 - `cc` - a list of control change messages to send when the patch is selected, specified as `<MIDI channel>/<CC number>=<value>`
 
@@ -80,3 +83,4 @@ Patches can also contain keywords to define various settings/actions. Most keywo
     - `val` - the initial value to set
     - `link` - a CC message that can be used to change the parameter, specified as `<channel>/<CC number>`
     - `xfrm` - a `<min>-<max>*<mul>+<add>` specification for translating from the CC values to what the effect parameter expects
+
