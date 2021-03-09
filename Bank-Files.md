@@ -47,7 +47,7 @@ cclinks:
 - {target: synth.reverb.room-size, link: 1/18, xfrm: 0-127*0.008+0}
 
 init:
-  cc: [3/7=801, 1/73=0, 1/74=0]
+  cc: [3/7=80, 1/73=0, 1/74=0]
 ```
 
 Individual patches are denoted by the names in the `patches` item. Patches can contain instrument settings for any number of MIDI channels, given as 
