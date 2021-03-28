@@ -1,6 +1,6 @@
-Patches are stored in banks, which are described in plain-text bank files. A patch consists of a batch of settings that are sent to Fluidsynth when the patch is selected. This includes soundfont, bank, and program settings for any number of MIDI channels, and can also include MIDI routing rules, effects settings, control change (CC) messages, MIDI Sysex messages or files, etc.
+**Patches** are stored in **banks**, which are described in plain-text bank files. A patch consists of a batch of settings that are sent to Fluidsynth when the patch is selected. This includes soundfont, bank, and program settings for any number of MIDI channels, and can also include MIDI routing rules, effects settings, control change (CC) messages, MIDI Sysex messages or files, etc.
 
-Bank files are formatted in [YAML](https://yaml.org/). Very briefly, YAML stores data, either as lists or as mappings (sets of `<key>: <value>` pairs). Lists and mappings can be nested within each other, and nesting level is indicated by indenting. List elements are placed on separate lines and preceded by a dash, or can be written in compact form as a comma-separated list enclosed in square brackets. Mappings can have their key: value pairs on separate lines, or in a comma-separated list enclosed in curly braces.
+Bank files are formatted in [YAML](https://yaml.org/). Very briefly, YAML stores data, either as lists or as mappings (sets of `<key>: <value>` pairs). Lists and mappings can be nested within each other, and nesting level is indicated by indenting. List elements are placed on separate lines and preceded by a dash, or can be written in compact form as a comma-separated list enclosed in square brackets. Mappings can have their _key: value_ pairs on separate lines, or in a comma-separated list enclosed in curly braces.
 
 ## Structure
 
@@ -27,7 +27,7 @@ patches:
       - lib: /usr/lib/ladspa/delay.so
         audioports: mono
         controls:
-        - {port: Delay, val: 0.3, link: 1/15, xfrm: 0-127*0.02+0}
+        - {port: Delay, val: 0.3, link: 1/15, xfrm: 0-127=0-2.5}
 
 router_rules:
 - {type: note, chan: 1-16*1+0, par1: 0-127*1+0, par2: 0-127*1+0}
@@ -44,7 +44,7 @@ fluidsettings:
   synth.gain: 0.6
 
 cclinks:
-- {target: synth.reverb.room-size, link: 1/18, xfrm: 0-127*0.008+0}
+- {target: synth.reverb.room-size, link: 1/18, xfrm: 0-127=0-1}
 
 init:
   cc: [3/7=80, 1/73=0, 1/74=0]
@@ -58,10 +58,11 @@ MIDI channel numbers in bank files are numbered starting with channel 1, the way
 
 The keywords below are used to define various settings or messages to send, and can be used at bank-level (i.e. no indentation), within individual patches, or in an optional `init` item. When a patch is selected, bank-level keywords are applied first, then patch-level. Keywords in the `init` item are applied _once_, when the bank is first loaded.
 
-- `router_rules` - a list of rules for how FluidSynth should route MIDI messages. Each rule is a mapping described by the keywords below. A rule can also be `clear` - which clears all MIDI router rules, or `default` - which adds default routing rules for all MIDI message types.
-  - `type`(required) - The type of message to route. The value can be `note`, `cc`, `prog`, `pbend`, `kpress`, or `cpress`.
-  - `par1` or `par2` - Parameter 1 and 2 of the rule. The value takes the form `<min>-<max>*<mul>+<add>`. Only messages values in the range *min* to *max* are accepted; they are multiplied by *mul*, then summed with *add* (`-` instead of `+` subtracts). Scientific note names, such as *C#4* or *Eb7* are also understood. If _par1_ or _par2_ is not given, all values will be sent as-is.
-  - `chan` - Which channels to route the messages from/to. The value can take the same form as for *par1* and *par2*, or can instead have the form `<from_min>-<from_max>=<to_min>-<to_max>`, in which case messages from each channel in the range *from_min* to *from_max* will be routed to every channel in the range *to_min* to *to_max*. If not given, messages are routed to the same channel from which they are received.
+- `router_rules` - a list of rules for how FluidSynth should route MIDI messages. Each rule is a mapping that must have a `type` key defining the type of MIDI message to route, and can also include the keys `chan`, `par1`, and `par2`, which describe how to route/transform the messages. These last three contain **router specifications** of the form `<min>-<max>*<mul>+<add>` or `<from_min>-<from_max>=<to_min>-<to_max>`. Scientific note names such as *C#4* or *Eb7* can be used instead of note numbers when desired. A routing key that isn't specified is assumed to be the default for that message e.g. `0-127*1+0`. A rule can also be `clear` - which clears all previous MIDI router rules, or `default` - which resets default routing rules for all MIDI message types.
+  - `type`(required) - can be `note`, `cc`, `prog`, `pbend`, `kpress`, or `cpress`.
+  - `chan` - which channels the rule applies to, and what channels to forward the messages to. If specified as `<min>-<max>*<mul>+<add>`, messages from channels in the _min-max_ range have their channel number multiplied by _mul_ and added to _add_ (`-` instead of `+` subtracts). If the _from-to_ form is used, _all_ channels in the _from_ range are routed to those in the _to_ range.
+  - `par1` - routes the parameter number for that message type e.g. the note number or continuous controller number. If the _from-to_ form is used, numbers in the _from_ range are scaled proportionally to those in the _to_ range. The exception is CC messages, for which _all_ CC messages in the _from_ range are routed to those in the _to_ range.
+  - `par2` - controls how the parameter values are modified e.g. the note velocity or continuous controller value.
 
 - `fluidsettings` - a mapping of FluidSynth [settings](http://www.fluidsynth.org/api/fluidsettings.xml) to values.
 
@@ -73,7 +74,7 @@ The keywords below are used to define various settings or messages to send, and 
   - `target` - the parameter to modify, e.g. the FluidSynth setting
   - `link` - the CC message used to change the parameter, specified as `<channel>/<CC number>`
   - `type` - the type of parameter being linked. Currently `fluidsetting` is the default (and only value allowed) in bank files.
-  - `xfrm` - a `<min>-<max>*<mul>+<add>` specification for translating from the CC value to the parameter value.
+  - `xfrm` - a router specification for translating from the CC value to the parameter value.
 - `effects` - a list of [LADSPA](https://github.com/FluidSynth/fluidsynth/blob/master/doc/ladspa.md) effects to activate, along with settings. Still a beta feature - effects must be installed separately.
   - `lib`(required) - the path to the effect plugin file (_.dll_, _.so_, etc. depending on system)
   - `plugin` - the name of the plugin within the file, required if there's more than one
@@ -82,5 +83,5 @@ The keywords below are used to define various settings or messages to send, and 
     - `port`(required) - the name of the effect parameter
     - `val` - the initial value to set
     - `link` - a CC message that can be used to change the parameter, specified as `<channel>/<CC number>`
-    - `xfrm` - a `<min>-<max>*<mul>+<add>` specification for translating from the CC values to what the effect parameter expects
+    - `xfrm` - a router specification for translating from the CC values to what the effect parameter expects
 
