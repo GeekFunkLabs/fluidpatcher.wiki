@@ -141,7 +141,7 @@ This script, when it's set to run on startup, turns a Raspberry Pi into a standa
 ### Setup
 Connect to your Pi via ssh or plug in a keyboard and monitor and type in the following commands to install the required software:
 ```
-sudo apt install git fluidsynth python3-pip python3-wxgtk4.0
+sudo apt install git fluidsynth python3-pip
 sudo pip3 install oyaml mido python-rtmidi
 git clone https://github.com/albedozero/fluidpatcher.git
 cp -r fluidpatcher/* /home/pi
