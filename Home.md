@@ -6,5 +6,5 @@ To use FluidPatcher, create your own [bank files](https://github.com/albedozero/
 
 The scripts included with this software package are:
 - [squishbox.py](Programs#squishboxpy) - This code was designed for the SquishBox - an open-source, hackable Raspberry Pi-powered MIDI sound module in a stompbox with an LCD and two buttons.
-- [squishbox.py](Programs#squishboxpy) - code for running FluidPatcher on a Pi with no screen, keyboard, or extras and allows you to change patches and banks using pads/knobs on your MIDI keyboard/controller
+- [headlesspi.py](Programs#headlesspipy) - code for running FluidPatcher on a Pi with no screen, keyboard, or extras and allows you to change patches and banks using pads/knobs on your MIDI keyboard/controller
 - [fluidpatcher.pyw](Programs#fluidpatcherpyw) - a desktop version of FluidPatcher with a touch-capable UI that can be used for playing live, or as a convenient way to edit bank files
