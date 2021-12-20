@@ -63,11 +63,11 @@ Source  Event                  Ch  Data
 
 ## Common Issues
 
-- I can play notes, but I can't switch patches using the buttons on my controller.
+- [I can play notes, but I can't switch patches using the buttons on my controller.](#i-can-play-notes-but-i-cant-switch-patches-using-the-buttons-on-my-controller)
 
-- When I switch patches using the buttons on my controller, the Pi shuts down.
+- [When I switch patches using the buttons on my controller, the Pi shuts down.](#when-i-switch-patches-using-the-buttons-on-my-controller-the-Pi-shuts-down)
 
-- As soon as I start up the program or load a bank, the Pi crashes.
+- [As soon as I start up the program or load a bank, the Pi crashes.](#as-soon-as-i-start-up-the-program-or-load-a-bank-the-pi-crashes)
 
 ### I can play notes, but I can't switch patches using the buttons on my controller.
 
@@ -81,3 +81,4 @@ The buttons on your controller should be programmed to send _momentary_ control 
 
 ### As soon as I start up the program or load a bank, the Pi crashes.
 
+When creating/editing your own bank files, it's possible to create errors the program can't recover from. The _squishbox.py_ script will give information about the error on the LCD, and _headlesspi.py_ will output information to the command line. The information may not make the issue obvious, as it's not possible to catch every possible type of mistake in a bank file. Consult the [bank file format](https://github.com/albedozero/fluidpatcher/blob/master/patcher/file_formats.md) readme for help discovering the issue. It's also possible you have discovered a program bug. In either case, feel free to ask for more help by posting an [issue](https://github.com/albedozero/fluidpatcher/issues) or emailing white2rnado@gmail.com.
