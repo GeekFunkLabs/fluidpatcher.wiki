@@ -4,7 +4,7 @@ This document will help you to diagnose and deal with issues when running the _h
 
 ### View Program Errors
 
-If you're having problems, the first step is to get some information about what's causing the error. To do this, you need to log in to the Raspberry Pi remotely or plug in a monitor and keyboard so you can interact with it directly. You will then run the script from a command line to see what the error is.
+If you're having problems, the first step is to get some information about what's causing the error. To do this, you need to [log in to the Raspberry Pi remotely](https://www.raspberrypi.com/documentation/computers/remote-access.html) or plug in a monitor and keyboard so you can interact with it directly. You will then run the script from a command line to see what the error is.
 
 To disable the service that runs the _headlesspi.py_ or _squishbox.py_ script in the background, enter
 
