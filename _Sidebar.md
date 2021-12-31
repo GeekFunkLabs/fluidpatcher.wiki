@@ -5,4 +5,5 @@
 - [fluidpatcher.pyw](https://github.com/albedozero/fluidpatcher/blob/master/programs.md#fluidpatcherpyw)
 - [squishbox.py](https://github.com/albedozero/fluidpatcher/blob/master/programs.md#squishboxpy)
 - [headlesspi.py](https://github.com/albedozero/fluidpatcher/blob/master/programs.md#headlesspipy)
+### [Troubleshooting](https://github.com/albedozero/fluidpatcher/wiki/Troubleshooting-Tips)
 ### [API](https://github.com/albedozero/fluidpatcher/blob/master/patcher/README.md)
